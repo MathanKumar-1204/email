@@ -3,44 +3,134 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d0e14">
   <title>Resume Mailer</title>
   <link rel="stylesheet" href="/assets/mailer.css">
   <script src="/assets/mailer.js" defer></script>
 </head>
-<body>
-<main>
-  <header>
-    <h1>Resume Mailer</h1>
-    <p>Send a personalized email to each recipient with your resume attached.</p>
-  </header>
-  <form id="batch" method="post" enctype="multipart/form-data">
-    <section class="card">
-      <h2>Upload your files</h2>
-      <div class="files">
-        <div class="file">
-          <label for="csv">Email list</label>
-          <p id="csv-help">CSV · Up to 200 KB</p>
-          <input id="csv" name="csv" type="file" accept=".csv" aria-describedby="csv-help" required>
+<body data-step="1">
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span>Resume Mailer</span>
+    </a>
+    <span class="topbar-note"><span class="dot" aria-hidden="true"></span>Sends from your own Gmail</span>
+  </div>
+</header>
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <p class="eyebrow rise">Job outreach, batched</p>
+      <h1 id="hero-title" class="rise">
+        <span class="h1-line">One résumé.</span>
+        <span class="h1-line rotator" aria-hidden="true">
+          <span class="rotator-word is-current">Every recruiter.</span>
+          <span class="rotator-word">Zero copy-paste.</span>
+          <span class="rotator-word">One click.</span>
+        </span>
+        <span class="visually-hidden">Sent to every recruiter on your list.</span>
+      </h1>
+      <p class="lede rise">Drop in a CSV of recruiters and your PDF. Read every email before it goes. Then send them all, one at a time, each with your résumé attached.</p>
+      <div class="hero-actions rise">
+        <a class="button button-bright" href="#workflow">Start a batch <span aria-hidden="true">↓</span></a>
+        <button class="button button-ghost" type="button" data-dialog="prompt-dialog"><span class="spark" aria-hidden="true">✦</span> Build my list with AI</button>
+      </div>
+    </div>
+
+    <div class="stage rise" aria-hidden="true">
+      <div class="stage-chip stage-chip-ai"><span class="spark">✦</span> AI-researched list</div>
+      <div class="stage-chip stage-chip-pdf"><span class="pdf-icon">PDF</span> resume.pdf attached</div>
+      <div class="device">
+        <div class="device-bar">
+          <span class="device-dots"><i></i><i></i><i></i></span>
+          <span class="device-title">outreach.csv <b>→</b> Gmail</span>
         </div>
-        <div class="file">
-          <label for="resume">Resume</label>
-          <p id="pdf-help">PDF · Up to 3.5 MB</p>
-          <input id="resume" name="resume" type="file" accept=".pdf,application/pdf" aria-describedby="pdf-help" required>
+        <ul class="stage-rows">
+          <li><span class="avatar">N</span><span class="row-text"><b>talent@northwind.example</b><small>Frontend engineer application</small></span><span class="pill">Queued</span></li>
+          <li><span class="avatar">H</span><span class="row-text"><b>jobs@helio.example</b><small>Referral request, platform team</small></span><span class="pill">Queued</span></li>
+          <li><span class="avatar">K</span><span class="row-text"><b>hiring@kestrel.example</b><small>Software developer, remote</small></span><span class="pill">Queued</span></li>
+          <li><span class="avatar">A</span><span class="row-text"><b>people@arcwise.example</b><small>Graduate engineer programme</small></span><span class="pill">Queued</span></li>
+          <li><span class="avatar">L</span><span class="row-text"><b>careers@lumen.example</b><small>Full-stack developer opening</small></span><span class="pill">Queued</span></li>
+        </ul>
+        <div class="device-foot">
+          <span class="device-meter"><span class="device-meter-fill"></span></span>
+          <span class="device-count"><b class="count-now">0</b>/5 accepted</span>
         </div>
       </div>
-      <div class="actions">
-        <div class="resources">
-          <a href="/assets/example.csv" download>Download sample CSV</a>
-          <button class="text-button" type="button" data-dialog="prompt-dialog">Get a CSV-generation prompt</button>
+    </div>
+  </div>
+</section>
+
+<main id="workflow">
+  <ol class="stepper" aria-label="Progress">
+    <li data-for="1"><span class="step-num">01</span><span>Upload</span></li>
+    <li data-for="2"><span class="step-num">02</span><span>Review</span></li>
+    <li data-for="3"><span class="step-num">03</span><span>Send</span></li>
+  </ol>
+
+  <form id="batch" method="post" enctype="multipart/form-data">
+    <section class="card upload" aria-labelledby="upload-title">
+      <div class="card-head">
+        <span class="card-num" aria-hidden="true">01</span>
+        <div>
+          <h2 id="upload-title">Upload your files</h2>
+          <p class="card-sub">A CSV with <code>email,subject,body</code> columns, and your résumé as a PDF.</p>
         </div>
-        <button type="button" id="preview">Preview emails</button>
+      </div>
+      <div class="files upload-files">
+        <div class="upload-field">
+          <div class="field-heading"><label for="csv">Email list</label><span class="file-type" aria-hidden="true">CSV</span></div>
+          <div class="drop-zone">
+            <span class="upload-mark" aria-hidden="true"></span>
+            <span class="file-name" id="csv-name">Drop your CSV here</span>
+            <span class="browse">or <strong>browse files</strong></span>
+            <small id="csv-help">CSV up to 200 KB</small>
+            <input id="csv" name="csv" type="file" accept=".csv" aria-describedby="csv-help csv-name" data-max-size="200000" required>
+          </div>
+        </div>
+        <div class="upload-field">
+          <div class="field-heading"><label for="resume">Résumé</label><span class="file-type" aria-hidden="true">PDF</span></div>
+          <div class="drop-zone">
+            <span class="upload-mark" aria-hidden="true"></span>
+            <span class="file-name" id="pdf-name">Drop your PDF here</span>
+            <span class="browse">or <strong>browse files</strong></span>
+            <small id="pdf-help">PDF up to 3.5 MB</small>
+            <input id="resume" name="resume" type="file" accept=".pdf,application/pdf" aria-describedby="pdf-help pdf-name" data-max-size="3500000" required>
+          </div>
+        </div>
+      </div>
+
+      <aside class="ai-band" aria-labelledby="ai-title">
+        <span class="ai-glyph" aria-hidden="true">✦</span>
+        <div class="ai-copy">
+          <h3 id="ai-title">No list yet? Have AI build it.</h3>
+          <p>Paste our research prompt into any AI tool with web search. It returns a ready-to-upload CSV of published recruiting addresses, with a short personal email for each one.</p>
+        </div>
+        <div class="ai-actions">
+          <button class="button button-ai" type="button" data-dialog="prompt-dialog">Get the AI prompt</button>
+          <a href="/assets/example.csv" download>Sample CSV</a>
+        </div>
+      </aside>
+
+      <div class="actions upload-actions">
+        <p class="fine">Nothing is sent until you review it.</p>
+        <button class="button button-primary" type="button" id="preview">Preview emails <span aria-hidden="true">→</span></button>
       </div>
       <noscript><p>Enable JavaScript to preview and send emails.</p></noscript>
     </section>
+
     <p id="feedback" role="status"></p>
+
     <section class="card" id="review" hidden>
-      <h2 id="review-title" tabindex="-1">Review your emails</h2>
-      <p id="attachment"></p>
+      <div class="card-head">
+        <span class="card-num" aria-hidden="true">02</span>
+        <div>
+          <h2 id="review-title" tabindex="-1">Review your emails</h2>
+          <p class="card-sub" id="attachment"></p>
+        </div>
+      </div>
       <div id="messages"></div>
       <fieldset id="credentials" disabled>
         <legend>Send from your Gmail account</legend>
@@ -51,24 +141,35 @@
           </div>
           <div>
             <label for="app-password">Google app password</label>
-            <input id="app-password" type="password" autocomplete="off" spellcheck="false" required>
+            <input id="app-password" type="password" autocomplete="off" spellcheck="false" placeholder="16 characters" required>
             <button class="text-button" type="button" data-dialog="password-dialog">How to create an app password</button>
           </div>
         </div>
         <p class="hint">Your app password is sent to this server for Gmail authentication and cleared from the form when sending finishes.</p>
       </fieldset>
       <div class="actions send-actions">
-        <button type="submit" id="send"></button>
+        <button class="button button-primary button-big" type="submit" id="send"></button>
       </div>
     </section>
   </form>
+
   <section class="card" id="outcome" hidden>
-    <h2 id="outcome-title" tabindex="-1">Send results</h2>
+    <div class="card-head">
+      <span class="card-num" aria-hidden="true">03</span>
+      <div>
+        <h2 id="outcome-title" tabindex="-1">Send results</h2>
+        <p class="card-sub" id="summary"></p>
+      </div>
+    </div>
     <label for="progress" id="progress-label">Emails accepted by Gmail</label>
     <progress id="progress" value="0" max="1"></progress>
-    <p id="summary"></p>
     <ul id="results"></ul>
   </section>
+
+  <footer class="foot">
+    <p>Gmail’s <a href="https://support.google.com/mail/answer/22839" target="_blank" rel="noopener noreferrer">daily sending limits</a> apply. “Accepted by Gmail” means Gmail took the message for delivery; it can still bounce later.</p>
+  </footer>
+
   <dialog id="password-dialog" aria-labelledby="password-help-title">
     <h2 id="password-help-title">Create a Google app password</h2>
     <ol>
@@ -77,10 +178,10 @@
       <li>Copy the 16-character app password into the Google app password field. Spaces are optional.</li>
     </ol>
     <p class="hint">If the option is unavailable, check <a href="https://support.google.com/mail/answer/185833" target="_blank" rel="noopener noreferrer">Google’s app password help</a>. Your account’s security settings or administrator may restrict it.</p>
-    <form method="dialog"><button>Close</button></form>
+    <form method="dialog"><button class="button button-quiet">Close</button></form>
   </dialog>
   <dialog id="prompt-dialog" aria-labelledby="prompt-title">
-    <h2 id="prompt-title">CSV-generation prompt</h2>
+    <h2 id="prompt-title"><span class="spark" aria-hidden="true">✦</span> CSV-generation prompt</h2>
     <p>Replace the bracketed fields and paste this into an AI tool with web access.</p>
     <textarea id="csv-prompt" aria-label="Copyable CSV-generation prompt" readonly rows="12">Research [number] opportunities for [target roles] in [locations or remote]. Prioritize [experience level], [salary targets if applicable], and these skills: [skills or résumé summary].
 
@@ -91,9 +192,9 @@ Write one short, personalized email for each recipient asking to apply or be ref
 Return only a UTF-8 CSV with exactly these headers: email,subject,body
 Quote fields containing commas, quotes, or newlines and escape internal quotes by doubling them. Do not add Markdown fences or extra columns.</textarea>
     <div class="actions">
-      <button type="button" id="copy-prompt">Copy prompt</button>
+      <button class="button button-ai" type="button" id="copy-prompt">Copy prompt</button>
       <span id="copy-status" role="status"></span>
-      <form method="dialog"><button>Close</button></form>
+      <form method="dialog"><button class="button button-quiet">Close</button></form>
     </div>
   </dialog>
 </main>

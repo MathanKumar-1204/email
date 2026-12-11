@@ -6,3 +6,5 @@ __pycache__/
 *.py[cod]
 job-outreach.csv
 job-outreach-sources.md
+job-outreach-batch-2.csv
+job-outreach-batch-2-sources.md

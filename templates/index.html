@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Resume Mailer</title>
+  <link rel="stylesheet" href="/assets/mailer.css">
+  <script src="/assets/mailer.js" defer></script>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Resume Mailer</h1>
+    <p>Send a personalized email to each recipient with your resume attached.</p>
+  </header>
+  <form id="batch" method="post" enctype="multipart/form-data">
+    <section class="card">
+      <h2>Upload your files</h2>
+      <div class="files">
+        <div class="file">
+          <label for="csv">Email list</label>
+          <p id="csv-help">CSV · Up to 200 KB</p>
+          <input id="csv" name="csv" type="file" accept=".csv" aria-describedby="csv-help" required>
+        </div>
+        <div class="file">
+          <label for="resume">Resume</label>
+          <p id="pdf-help">PDF · Up to 3.5 MB</p>
+          <input id="resume" name="resume" type="file" accept=".pdf,application/pdf" aria-describedby="pdf-help" required>
+        </div>
+      </div>
+      <div class="actions">
+        <div class="resources">
+          <a href="/assets/example.csv" download>Download sample CSV</a>
+          <button class="text-button" type="button" data-dialog="prompt-dialog">Get a CSV-generation prompt</button>
+        </div>
+        <button type="button" id="preview">Preview emails</button>
+      </div>
+      <noscript><p>Enable JavaScript to preview and send emails.</p></noscript>
+    </section>
+    <p id="feedback" role="status"></p>
+    <section class="card" id="review" hidden>
+      <h2 id="review-title" tabindex="-1">Review your emails</h2>
+      <p id="attachment"></p>
+      <div id="messages"></div>
+      <fieldset id="credentials" disabled>
+        <legend>Send from your Gmail account</legend>
+        <div class="files">
+          <div>
+            <label for="sender">Gmail address</label>
+            <input id="sender" type="email" autocomplete="email" placeholder="you@gmail.com" required>
+          </div>
+          <div>
+            <label for="app-password">Google app password</label>
+            <input id="app-password" type="password" autocomplete="off" spellcheck="false" required>
+            <button class="text-button" type="button" data-dialog="password-dialog">How to create an app password</button>
+          </div>
+        </div>
+        <p class="hint">Your app password is sent to this server for Gmail authentication and cleared from the form when sending finishes.</p>
+      </fieldset>
+      <div class="actions send-actions">
+        <button type="submit" id="send"></button>
+      </div>
+    </section>
+  </form>
+  <section class="card" id="outcome" hidden>
+    <h2 id="outcome-title" tabindex="-1">Send results</h2>
+    <label for="progress" id="progress-label">Emails accepted by Gmail</label>
+    <progress id="progress" value="0" max="1"></progress>
+    <p id="summary"></p>
+    <ul id="results"></ul>
+  </section>
+  <dialog id="password-dialog" aria-labelledby="password-help-title">
+    <h2 id="password-help-title">Create a Google app password</h2>
+    <ol>
+      <li>Turn on <a href="https://myaccount.google.com/signinoptions/two-step-verification" target="_blank" rel="noopener noreferrer">2-Step Verification</a> for the Gmail account you want to send from.</li>
+      <li>Open <a href="https://myaccount.google.com/apppasswords" target="_blank" rel="noopener noreferrer">Google App Passwords</a>. Name the app “Resume Mailer” and choose <strong>Create</strong>.</li>
+      <li>Copy the 16-character app password into the Google app password field. Spaces are optional.</li>
+    </ol>
+    <p class="hint">If the option is unavailable, check <a href="https://support.google.com/mail/answer/185833" target="_blank" rel="noopener noreferrer">Google’s app password help</a>. Your account’s security settings or administrator may restrict it.</p>
+    <form method="dialog"><button>Close</button></form>
+  </dialog>
+  <dialog id="prompt-dialog" aria-labelledby="prompt-title">
+    <h2 id="prompt-title">CSV-generation prompt</h2>
+    <p>Replace the bracketed fields and paste this into an AI tool with web access.</p>
+    <textarea id="csv-prompt" aria-label="Copyable CSV-generation prompt" readonly rows="12">Research [number] opportunities for [target roles] in [locations or remote]. Prioritize [experience level], [salary targets if applicable], and these skills: [skills or résumé summary].
+
+Use current job postings and official career pages. Include only real, publicly listed application or recruiting addresses. Verify each address from its source, exclude duplicate addresses, and skip portal-only listings if no recruiting email is published. If you find fewer than requested, return the verified rows you found. Do not invent addresses, openings, compensation, or qualifications.
+
+Write one short, personalized email for each recipient asking to apply or be referred. Mention relevant facts I supplied, say my résumé is attached, and sign as [your name]. Keep salary expectations, preferred location, and years of experience out of the email body.
+
+Return only a UTF-8 CSV with exactly these headers: email,subject,body
+Quote fields containing commas, quotes, or newlines and escape internal quotes by doubling them. Do not add Markdown fences or extra columns.</textarea>
+    <div class="actions">
+      <button type="button" id="copy-prompt">Copy prompt</button>
+      <span id="copy-status" role="status"></span>
+      <form method="dialog"><button>Close</button></form>
+    </div>
+  </dialog>
+</main>
+</body>
+</html>
